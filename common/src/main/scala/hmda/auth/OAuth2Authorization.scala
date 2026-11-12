@@ -40,6 +40,11 @@ class OAuth2Authorization(logger: Logger, tokenVerifier: TokenVerifier) {
       .&(handleRejections(authRejectionHandler))
       .&(authorizeTokenWithRoleReject(role))
 
+  def authorizeTokenWithDomainOrRole(domain: String, role: String): Directive1[VerifiedToken] =
+    withAccessLog
+      .&(handleRejections(authRejectionHandler))
+      .&(authorizeTokenWithDomainReject(domain) | authorizeTokenWithRoleReject(role))
+
   def authorizeVerifiedToken(): Directive1[VerifiedToken] =
     withAccessLog
       .&(handleRejections(authRejectionHandler))
@@ -110,6 +115,25 @@ class OAuth2Authorization(logger: Logger, tokenVerifier: TokenVerifier) {
       case _ =>
         withLocalModeBypass {
           logger.info("Rejecting request in authorizeTokenWithLei")
+          reject(AuthorizationFailedRejection).toDirective[Tuple1[VerifiedToken]]
+        }
+    }
+  
+  protected def authorizeTokenWithDomainReject(domain: String): Directive1[VerifiedToken] =
+    authorizeToken flatMap {
+      case t if t.email.nonEmpty =>
+        withLocalModeBypass {
+          val tokenDomain = t.email.split('@').tail
+          if (domain == tokenDomain){
+            provide(t)
+          } else {
+            logger.info(s"Providing reject for domain")
+            reject(AuthorizationFailedRejection).toDirective[Tuple1[VerifiedToken]]
+          }
+        }
+      case _ =>
+        withLocalModeBypass {
+          logger.info("No email found request in authorizeTokenWithDomain")
           reject(AuthorizationFailedRejection).toDirective[Tuple1[VerifiedToken]]
         }
     }

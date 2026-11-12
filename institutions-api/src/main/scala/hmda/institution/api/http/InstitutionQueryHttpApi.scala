@@ -52,12 +52,9 @@ private class InstitutionQueryHttpApi(config: Config)(implicit ec: ExecutionCont
 
           val defaultRepo = institutionRepositories(institutionConfig.getString("defaultYear"))
           val fInstitution = institutionRepositories.getOrElse(year.toString, defaultRepo).findById(lei)
-
-          val fEmails = institutionEmailsRepository.findByLei(lei)
           val f = for {
             institution <- fInstitution
-            emails      <- fEmails
-          } yield (institution, emails.map(_.emailDomain))
+          } yield (institution, Seq.empty[String])
 
           val entityMarshaller: PartialFunction[(Option[InstitutionEntity], Seq[String]), ToResponseMarshallable] = {
             case res: (Option[InstitutionEntity], Seq[String]) if res._1.nonEmpty =>
@@ -91,15 +88,18 @@ private class InstitutionQueryHttpApi(config: Config)(implicit ec: ExecutionCont
     completeFuture(f, uri, entityMarshaller)
   }
 
-  private val institutionByDomainPath =
+  private def institutionByDomainPath(oAuth2Authorization: OAuth2Authorization) = {
+    val hmdaAdminRole   = "hmda-admin"
     path("institutions") {
       (extractUri & get) { uri =>
         parameter('domain.as[String]) { domain =>
-          if (checkIfPublicDomain(domain)) {
-            returnNotFoundError(uri)
-          } else {
-            val f = findByEmailAnyYear(domain)
-            completeInstitutionsFuture(f, uri)
+          oAuth2Authorization.authorizeTokenWithDomainOrRole(domain, hmdaAdminRole) { _ =>
+            if (checkIfPublicDomain(domain)) {
+              returnNotFoundError(uri)
+            } else {
+              val f = findByEmailAnyYear(domain)
+              completeInstitutionsFuture(f, uri)
+            }
           }
         } ~
           parameters('domain.as[String], 'lei.as[String], 'respondentName.as[String], 'taxId.as[String]) {
@@ -110,6 +110,7 @@ private class InstitutionQueryHttpApi(config: Config)(implicit ec: ExecutionCont
           }
       }
     }
+  }
 
   private val quarterlyFilersLarCountsPath =
     path("institutions" / "quarterly" / IntNumber / "lars" / "past" / IntNumber) { (year, pastCount) =>
@@ -174,7 +175,7 @@ private class InstitutionQueryHttpApi(config: Config)(implicit ec: ExecutionCont
     handleRejections(corsRejectionHandler) {
       cors() {
         encodeResponse {
-          institutionByIdPath ~ institutionByDomainPath ~ institutionHistoryPath(oAuth2Authorization) ~
+          institutionByIdPath ~ institutionByDomainPath(oAuth2Authorization) ~ institutionHistoryPath(oAuth2Authorization) ~
             quarterlyFilersLarCountsPath
         }
       }
