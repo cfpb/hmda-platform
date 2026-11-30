@@ -36,6 +36,21 @@ spec:
         - name: tz-config
           hostPath:
             path: /usr/share/zoneinfo/America/New_York
+        - name: rds-root-cert
+          emptyDir: {}
+      initContainers:
+        - name: get-rds-cert
+          image: curlimages/curl
+          command:
+            - curl
+          args:
+            - -o
+            - /etc/rds/certs/rds-root.pem
+            - https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
+          volumeMounts:
+            - name: rds-root-cert
+              mountPath: /etc/rds/certs
+              readOnly: false
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -46,6 +61,9 @@ spec:
               mountPath: /etc/localtime
             - name: actor-persistence-secrets
               mountPath: /mnt/actor-persistence-secrets
+              readOnly: true
+            - name: rds-root-cert
+              mountPath: /etc/rds/certs
               readOnly: true
           securityContext:
             seccompProfile:
@@ -82,7 +100,9 @@ spec:
             - name: ACTOR_PERSISTENCE_PG_SSL_ENABLED
               value: "on"
             - name: ACTOR_PERSISTENCE_PG_SSL_MODE
-              value: allow
+              value: verify-full
+            - name: RDS_ROOT_CERT
+              value: /etc/rds/certs/rds-root.pem
             - name: ACTOR_PERSISTENCE_PG_BUFFER_SIZE
               value: "2000"
             - name: ACTOR_PERSISTENCE_PG_REFRESH_INTERVAL
