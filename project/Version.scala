@@ -5,7 +5,7 @@ object Version {
   val scalaCheck             = "1.17.0"
   val pekkoVersion           = "1.3.0"
   val pekkoHttp               = "1.3.0"
-  val jacksonDatabind         ="2.22.0"
+  val jacksonDatabind         ="2.22.4"
   val pekkoHttp2Support       = "3.0.11"
   val pekkoHttpJson           = "1.3.0"
   val pekkoClusterManagement  = "1.2.1"
