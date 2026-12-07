@@ -12,6 +12,7 @@ object Dependencies {
   val scalaCheck                    = "org.scalacheck"      %% "scalacheck"                  % Version.scalaCheck % Test
   val scalaMock                     = "org.scalamock"       %% "scalamock"                   % Version.scalaMock % Test
   val logback                       = "ch.qos.logback"      % "logback-classic"              % Version.logback
+  val ioNetty                       = "io.netty"            % "netty-all"                    % "4.2.21.Final"
   lazy val pekkoSlf4J                = "org.apache.pekko"   %% "pekko-slf4j"                  % Version.pekkoVersion
   lazy val pekkoTyped                = "org.apache.pekko"   %% "pekko-actor-typed"            % Version.pekkoVersion
   lazy val pekkoCluster              = "org.apache.pekko"   %% "pekko-cluster"                % Version.pekkoVersion
@@ -56,7 +57,8 @@ object Dependencies {
   lazy val slickHikariCP            = "com.typesafe.slick" %% "slick-hikaricp"                      % Version.slick
   lazy val pekkoSlick             = "org.apache.pekko" %% "pekko-connectors-slick"           % Version.pekkoVersion
   lazy val postgres                 = "org.postgresql"     % "postgresql"                           % Version.postgres
-  lazy val r2dbcPostgres          =   "org.postgresql"     % "r2dbc-postgresql"                     % Version.r2dbcPostgres
+  lazy val r2dbcPostgres          =   "org.postgresql"     % "r2dbc-postgresql"                      % Version.r2dbcPostgres
+
   lazy val h2                       = "com.h2database"     % "h2"                                   % Version.h2 % Test
   lazy val testContainers        = "org.testcontainers"         % "testcontainers"              % Version.testContainers % Test
   lazy val apacheCommonsIO        = "commons-io"                % "commons-io"                  % Version.apacheCommons % Test
