@@ -73,9 +73,7 @@ class OAuth2Authorization(logger: Logger, tokenVerifier: TokenVerifier) {
       case t if t.roles.contains(role) =>
         provide(t)
       case _ =>
-        withLocalModeBypass {
           reject(AuthorizationFailedRejection).toDirective[Tuple1[VerifiedToken]]
-        }
     }
 
   protected def passToken(): Directive1[VerifiedToken] = 
@@ -119,12 +117,13 @@ class OAuth2Authorization(logger: Logger, tokenVerifier: TokenVerifier) {
         }
     }
   
-  protected def authorizeTokenWithDomainReject(domain: String): Directive1[VerifiedToken] =
+  protected def authorizeTokenWithDomainReject(domain: String): Directive1[VerifiedToken] = {
     authorizeToken flatMap {
       case t if t.email.nonEmpty =>
         withLocalModeBypass {
-          val tokenDomain = t.email.split('@').tail
+          val tokenDomain = t.email.split('@')(1)
           if (domain == tokenDomain){
+            println("domain == domain somehow")
             provide(t)
           } else {
             logger.info(s"Providing reject for domain")
@@ -137,6 +136,7 @@ class OAuth2Authorization(logger: Logger, tokenVerifier: TokenVerifier) {
           reject(AuthorizationFailedRejection).toDirective[Tuple1[VerifiedToken]]
         }
     }
+  }
 
   protected def withLocalModeBypass(thunk: => Directive1[VerifiedToken]): Directive1[VerifiedToken] =
     if (runtimeMode == "dev" || runtimeMode == "docker-compose" || runtimeMode == "kind") {

@@ -103,10 +103,13 @@ private class InstitutionQueryHttpApi(config: Config)(implicit ec: ExecutionCont
           }
         } ~
           parameters('domain.as[String], 'lei.as[String], 'respondentName.as[String], 'taxId.as[String]) {
-            (domain, lei, respondentName, taxId) =>
-              val f =
-                findByFields(lei, respondentName, taxId, domain, currentYear)
-              completeInstitutionsFuture(f, uri)
+            (domain, lei, respondentName, taxId) => {
+              oAuth2Authorization.authorizeTokenWithDomainOrRole(domain, hmdaAdminRole) { _ =>
+                val f =
+                  findByFields(lei, respondentName, taxId, domain, currentYear)
+                completeInstitutionsFuture(f, uri)
+              }
+            }
           }
       }
     }
