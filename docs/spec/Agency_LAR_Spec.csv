@@ -112,8 +112,8 @@ business_commercial_purpose, Business of Commercial Purpose, Numeric,Whether the
 conforming_loan_limit, Conforming Loan Limit, Numeric,Whether the reported loan amount exceeds the GSE conforming loan limit for the given number of dwelling units
 population, Tract Population, Numeric,Total population in tract
 minority_population_percent, Minority Population as Percent of Tract Population, Numeric,"Percentage of minority population to total population for tract, rounded to two decimal places"
-tract_to_msamd, Tract Median Household Income , Numeric,Median family income in dollars for the MSA/MD in which the tract is located
-median_income_percentage, Tract Median Family Income as a Percentage of the MSA/MD Median Family Income, Numeric,Percentage of tract median family income compared to MSA/MD median family income
+tract_to_msa_income_percentage, Tract Median Household Income , Numeric,Median family income in dollars for the MSA/MD in which the tract is located
+ffiec_msa_md_median_family_income, Tract Median Family Income as a Percentage of the MSA/MD Median Family Income, Numeric,Percentage of tract median family income compared to MSA/MD median family income
 owner_occupied_units, Tract Total Owner Occupied Occupied Housing Units, Numeric,"Number of dwellings, including individual condominiums, that are lived in by the owner"
 one_to_four_fam_units, Tract One to Four Housing Units in Structure, Numeric,Dwellings that are built to houses with fewer than 5 families
 median_age, Tract Persons Median Age, Numeric,Tract median age of homes
