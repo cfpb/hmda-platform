@@ -20,11 +20,6 @@ jobs:
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
       POSTGRES_HOST_AUTH_METHOD: trust
-      ACTOR_PERSISTENCE_PG_HOST: "postgres"
-      ACTOR_PERSISTENCE_PG_DB: "postgres"
-      ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
-      ACTOR_PERSISTENCE_PG_PASSWORD: ""
-      ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
 
     steps:
       - name: Checkout
@@ -49,7 +44,10 @@ jobs:
           done
         continue-on-error: true
         env:
-          PEKKO_RESOLVER: ${{ secrets.PEKKO_RESOLVER }}
+          ACTOR_PERSISTENCE_PG_DB: "postgres"
+          ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
+          ACTOR_PERSISTENCE_PG_PASSWORD: ""
+          ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
 
       - name: Check Test Results
         run: |
