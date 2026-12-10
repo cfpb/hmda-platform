@@ -6,16 +6,23 @@ import org.apache.pekko.actor
 import org.apache.pekko.actor.testkit.typed.scaladsl.TestProbe
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.actor.typed.scaladsl.adapter._
-import org.apache.pekko.actor.typed.{ActorRef, ActorSystem, Behavior, TypedActorContext}
+import org.apache.pekko.actor.typed.{ ActorRef, ActorSystem, Behavior, TypedActorContext }
+import org.apache.pekko.persistence.r2dbc.ConnectionFactoryProvider
 import org.apache.pekko.persistence.typed.PersistenceId
 import org.apache.pekko.persistence.typed.scaladsl.EventSourcedBehavior.CommandHandler
-import org.apache.pekko.persistence.typed.scaladsl.{Effect, EventSourcedBehavior}
+import org.apache.pekko.persistence.typed.scaladsl.{ Effect, EventSourcedBehavior }
+import org.apache.pekko.stream.Materializer
 import org.scalacheck.Gen
-import org.scalatest.{BeforeAndAfterAll, WordSpec}
+import org.scalatest.{ BeforeAndAfterAll, WordSpec }
 
 import scala.concurrent.duration._
+import scala.io.{ Source => IoSource }
+import org.apache.pekko.stream.scaladsl.{ Sink, Source }
 
-abstract class PekkoCassandraPersistenceSpec extends WordSpec with BeforeAndAfterAll {
+import scala.concurrent.ExecutionContext
+import scala.util.Using
+
+abstract class PekkoPersistenceSpec extends WordSpec with BeforeAndAfterAll {
 
   sealed trait Command
   sealed trait Event
@@ -39,6 +46,45 @@ abstract class PekkoCassandraPersistenceSpec extends WordSpec with BeforeAndAfte
     val id    = Instant.now().toEpochMilli
     val probe = TestProbe[Event](s"probe-$id")
     val t0    = System.nanoTime()
+
+    implicit val ec: ExecutionContext = typedSystem.executionContext
+    implicit val mat: Materializer = Materializer(typedSystem)
+
+    val sql = Using(IoSource.fromResource("pekko-r2dbc-test-schema.sql")) {
+      _.mkString
+        .split(";")
+        .map(_.trim)
+        .filter(s => s.nonEmpty && !s.startsWith("--"))
+    }.get
+
+    val cf = ConnectionFactoryProvider(typedSystem).connectionFactoryFor("pekko.persistence.r2dbc.connection-factory")
+
+    Source.fromPublisher(cf.create())
+      .flatMapConcat { conn =>
+        Source(sql.toList)
+          .flatMapConcat(stmt => Source.fromPublisher(conn.createStatement(stmt).execute()))
+          .flatMapConcat(res => Source.fromPublisher(res.getRowsUpdated))
+          .watchTermination() {
+            (_, done) => done.andThen {
+              case _ => conn.close()
+            }
+          }
+      }
+      .runWith(Sink.ignore)
+      .map(_ => ())
+
+    Source.fromPublisher(cf.create())
+      .flatMapConcat { conn =>
+        Source.fromPublisher(conn.createStatement("truncate actor_persistence_test.event_journal").execute())
+          .watchTermination() {
+            (_, done) =>
+              done.andThen {
+                case _ => conn.close()
+              }
+          }
+      }
+      .runWith(Sink.ignore)
+      .map(_ => ())
 
     probe.within(90.seconds) {
       probe.awaitAssert {

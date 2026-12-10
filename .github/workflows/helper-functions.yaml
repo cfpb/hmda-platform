@@ -9,12 +9,17 @@ jobs:
   test-service:
     runs-on: ubuntu-latest
     services:
-      cassandra:
-        image: "cassandra:3.11.4"
+      postgres:
+        image: "postgres"
         ports:
-          - "9042:9042"
+          - "5432:5432"
+#      cassandra:
+#        image: "cassandra:3.11.4"
+#        ports:
+#          - "9042:9042"
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
+      POSTGRES_HOST_AUTH_METHOD: trust
 
     steps:
       - name: Checkout
