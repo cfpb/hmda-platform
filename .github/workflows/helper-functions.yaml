@@ -12,7 +12,7 @@ jobs:
       pg:
         image: "postgres"
         ports:
-          - "5432:5432"
+          - 5432:5432
 #      cassandra:
 #        image: "cassandra:3.11.4"
 #        ports:
@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         env:
           ACTOR_PERSISTENCE_PG_DB: "postgres"
-          ACTOR_PERSISTENCE_PG_HOST: "pg"
+          ACTOR_PERSISTENCE_PG_HOST: "localhost"
           ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
           ACTOR_PERSISTENCE_PG_PASSWORD: ""
           ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
