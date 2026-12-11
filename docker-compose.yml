@@ -31,30 +31,30 @@ services:
       - ./wait-for-it.sh:/usr/bin/wait-for-it.sh
       - kafka-data:/var/lib/kafka/data
 
-  # ------------- Cassandra -------------
-  cassandra:
-    image: "cassandra:3.11.4"
-    ports:
-      - "9042:9042"
-    logging:
-      driver: none
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - db-data:/var/lib/cassandra/data
-
-  # ------------- Cassandra CQLSH -------------
-  cassandra-cqlsh:
-    image: "cassandra:3.11.4"
-    depends_on:
-      - cassandra
-    entrypoint: /bin/bash 
-    command:
-     - "cqlsh-docker-run.sh"
-    logging:
-      driver: none
-    volumes:
-      - ./cqlsh-docker-run.sh:/usr/bin/cqlsh-docker-run.sh
-      - ./hmda-sql-doc/dev-cassandra.cql:/tmp/dev-cassandra.cql
+#  # ------------- Cassandra -------------
+#  cassandra:
+#    image: "cassandra:3.11.4"
+#    ports:
+#      - "9042:9042"
+#    logging:
+#      driver: none
+#    volumes:
+#      - /var/run/docker.sock:/var/run/docker.sock
+#      - db-data:/var/lib/cassandra/data
+#
+#  # ------------- Cassandra CQLSH -------------
+#  cassandra-cqlsh:
+#    image: "cassandra:3.11.4"
+#    depends_on:
+#      - cassandra
+#    entrypoint: /bin/bash
+#    command:
+#     - "cqlsh-docker-run.sh"
+#    logging:
+#      driver: none
+#    volumes:
+#      - ./cqlsh-docker-run.sh:/usr/bin/cqlsh-docker-run.sh
+#      - ./hmda-sql-doc/dev-cassandra.cql:/tmp/dev-cassandra.cql
 
   # ------------- HMDA Platform ---------
   hmda-platform:
@@ -65,8 +65,9 @@ services:
       - "8082:8082"
     depends_on:
       - kafka
-      - cassandra
-      - cassandra-cqlsh
+      - pg
+#      - cassandra
+#      - cassandra-cqlsh
     command:
       - "wait-for-it.sh"
       - "--service kafka:9092"
@@ -101,7 +102,7 @@ services:
     image: hmda/institutions-api
     depends_on:
       - kafka
-      - cassandra
+#      - cassandra
       - pg
     command:
       - "wait-for-it.sh"
@@ -130,7 +131,7 @@ services:
     image: hmda/hmda-analytics
     depends_on:
       - kafka
-      - cassandra
+#      - cassandra
       - pg
     command:
       - "wait-for-it.sh"
