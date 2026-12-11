@@ -23,13 +23,10 @@ jobs:
 #          - "9042:9042"
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
-#      POSTGRES_HOST_AUTH_METHOD: trust
-#      POSTGRES_USER: postgres
-#      POSTGRES_PASSWORD: postgres
-      ACTOR_PERSISTENCE_PG_DB: "postgres"
-      ACTOR_PERSISTENCE_PG_HOST: "localhost"
+#      ACTOR_PERSISTENCE_PG_DB: "postgres"
+#      ACTOR_PERSISTENCE_PG_HOST: "localhost"
       ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
-      ACTOR_PERSISTENCE_PG_PASSWORD: "postgres"
+#      ACTOR_PERSISTENCE_PG_PASSWORD: "postgres"
       ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
 
     steps:
@@ -54,12 +51,6 @@ jobs:
             fi
           done
         continue-on-error: true
-#        env:
-#          ACTOR_PERSISTENCE_PG_DB: "postgres"
-#          ACTOR_PERSISTENCE_PG_HOST: "localhost"
-#          ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
-#          ACTOR_PERSISTENCE_PG_PASSWORD: "postgres"
-#          ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
 
       - name: Check Test Results
         run: |
