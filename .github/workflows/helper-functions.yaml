@@ -10,23 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: postgres
         ports:
           - "5432:5432"
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-#      cassandra:
-#        image: "cassandra:3.11.4"
-#        ports:
-#          - "9042:9042"
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
-#      ACTOR_PERSISTENCE_PG_DB: "postgres"
-#      ACTOR_PERSISTENCE_PG_HOST: "localhost"
+      ACTOR_PERSISTENCE_PG_DB: "postgres"
+      ACTOR_PERSISTENCE_PG_HOST: "localhost"
       ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
-#      ACTOR_PERSISTENCE_PG_PASSWORD: "postgres"
+      ACTOR_PERSISTENCE_PG_PASSWORD: "postgres"
       ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
 
     steps:
