@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         env:
           ACTOR_PERSISTENCE_PG_DB: "postgres"
-          ACTOR_PERSISTENCE_PG_HOST: "postgres"
+#          ACTOR_PERSISTENCE_PG_HOST: "postgres"
           ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
           ACTOR_PERSISTENCE_PG_PASSWORD: ""
           ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
