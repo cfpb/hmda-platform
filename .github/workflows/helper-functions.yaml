@@ -8,11 +8,6 @@ on:
 jobs:
   test-service:
     runs-on: ubuntu-latest
-    services:
-      cassandra:
-        image: "cassandra:3.11.4"
-        ports:
-          - "9042:9042"
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
 
@@ -38,8 +33,6 @@ jobs:
             fi
           done
         continue-on-error: true
-        env:
-          PEKKO_RESOLVER: ${{ secrets.PEKKO_RESOLVER }}
 
       - name: Check Test Results
         run: |
