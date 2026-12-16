@@ -60,8 +60,7 @@ object Dependencies {
   lazy val r2dbcPostgres          =   "org.postgresql"     % "r2dbc-postgresql"                      % Version.r2dbcPostgres
 
   lazy val h2                       = "com.h2database"     % "h2"                                   % Version.h2 % Test
-//  lazy val testContainers        = "org.testcontainers"         % "testcontainers"              % Version.testContainers % Test
-  lazy val testPgContainer        = "org.testcontainers"         % "testcontainers-postgresql"              % Version.testContainers % Test
+  lazy val testContainers        = "org.testcontainers"         % "testcontainers-postgresql"              % Version.testContainers % Test
   lazy val apacheCommonsIO        = "commons-io"                % "commons-io"                  % Version.apacheCommons % Test
   lazy val keycloakAdmin         = "org.keycloak"               % "keycloak-admin-client"       % Version.keycloakAdmin exclude("org.jboss.logging", "commons-logging-jboss-logging") exclude ("com.sun.activation","jakarta.activation")
   lazy val keycloakCommons       = "org.keycloak"               % "keycloak-client-common-synced" % Version.keycloakCommons
