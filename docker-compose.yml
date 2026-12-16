@@ -70,7 +70,7 @@ services:
     command:
       - "wait-for-it.sh"
       - "--service kafka:9092"
-      - "--services cassandra:9042"
+#      - "--services cassandra:9042"
     environment:
 #      HMDA_RUNTIME_MODE: docker-compose
 #      CASSANDRA_CLUSTER_HOSTS: cassandra
@@ -130,7 +130,7 @@ services:
     image: hmda/hmda-analytics
     depends_on:
       - kafka
-      - cassandra
+#      - cassandra
       - pg
     command:
       - "wait-for-it.sh"
@@ -138,11 +138,11 @@ services:
       - "--service kafka:9092"
 #      - "--services cassandra:9042"
     environment:
-      CASSANDRA_CLUSTER_HOSTS: cassandra:9042
-      CASSANDRA_CLUSTER_PASSWORD:
-      CASSANDRA_CLUSTER_USERNAME:
-      CASSANDRA_JOURNAL_KEYSPACE: hmda2_journal
-      CASSANDRA_SNAPSHOT_KEYSPACE: hmda2_snapshot
+#      CASSANDRA_CLUSTER_HOSTS: cassandra:9042
+#      CASSANDRA_CLUSTER_PASSWORD:
+#      CASSANDRA_CLUSTER_USERNAME:
+#      CASSANDRA_JOURNAL_KEYSPACE: hmda2_journal
+#      CASSANDRA_SNAPSHOT_KEYSPACE: hmda2_snapshot
       KAFKA_CLUSTER_HOSTS: kafka:9092
       KAFKA_INSTITUTIONS_TOPIC: institution
       KAFKA_INSTITUTIONS_GROUP: institutions-group

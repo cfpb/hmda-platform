@@ -16,14 +16,17 @@ import org.apache.pekko.persistence.typed.scaladsl.{ Effect, EventSourcedBehavio
 import org.apache.pekko.stream.Materializer
 import org.apache.pekko.stream.scaladsl.{ Sink, Source }
 import org.scalacheck.Gen
+import org.scalatest.concurrent.Waiters.PatienceConfig
 import org.scalatest.{ BeforeAndAfterAll, WordSpec }
 import org.testcontainers.containers.FixedHostPortGenericContainer
 import org.testcontainers.containers.wait.strategy.Wait
+import org.testcontainers.postgresql.PostgreSQLContainer
 
 import scala.concurrent.{ Await, ExecutionContext }
 import scala.io.{ Source => IoSource }
 import scala.util.Using
 import scala.concurrent.duration._
+import scala.jdk.CollectionConverters._
 
 abstract class PekkoPersistenceSpec extends WordSpec with BeforeAndAfterAll {
 
@@ -34,6 +37,7 @@ abstract class PekkoPersistenceSpec extends WordSpec with BeforeAndAfterAll {
 
   implicit val system: actor.ActorSystem
   implicit val typedSystem: ActorSystem[_]
+  implicit val pkPatienceConfig: PatienceConfig = PatienceConfig(timeout = 30.seconds, interval = 3.seconds)
 
   private val sql = Using(IoSource.fromResource("pekko-r2dbc-test-schema.sql")) {
     _.mkString
@@ -42,17 +46,22 @@ abstract class PekkoPersistenceSpec extends WordSpec with BeforeAndAfterAll {
       .filter(s => s.nonEmpty && !s.startsWith("--"))
   }.get
 
-  private val testContainer = new FixedHostPortGenericContainer("postgres:17")
+//  private val testContainer = new FixedHostPortGenericContainer("postgres:17")
+  private val testContainer = new PostgreSQLContainer("postgres:17")
+    .withDatabaseName("postgres")
+    .withUsername("postgres")
+    .withPassword("postgres")
 
   override def beforeAll(): Unit = {
-    testContainer.withFixedExposedPort(5432, 5432)
-    testContainer.withEnv("POSTGRES_USER", "postgres")
-    testContainer.withEnv("POSTGRES_PASSWORD", "postgres")
-    testContainer.withEnv("POSTGRES_DB", "postgres")
+//    testContainer.withFixedExposedPort(5432, 5432)
+//    testContainer.withEnv("POSTGRES_USER", "postgres")
+//    testContainer.withEnv("POSTGRES_PASSWORD", "postgres")
+//    testContainer.withEnv("POSTGRES_DB", "postgres")
     testContainer.withEnv("POSTGRES_HOST_AUTH_METHOD", "trust")
-    testContainer.waitingFor(
-      Wait.forLogMessage(".*database system is ready to accept connections.*\\n", 2)
-    )
+    testContainer.setPortBindings(List("5432:5432").asJava)
+//    testContainer.waitingFor(
+//      Wait.forLogMessage(".*database system is ready to accept connections.*\\n", 2)
+//    )
     testContainer.start()
     awaitPersistenceInit()
     super.beforeAll()

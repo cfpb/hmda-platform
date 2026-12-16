@@ -2,6 +2,7 @@ package hmda.utils
 
 import org.scalatest.{ BeforeAndAfterAll, BeforeAndAfterEach, Suite }
 import org.testcontainers.containers.FixedHostPortGenericContainer
+import org.testcontainers.postgresql.PostgreSQLContainer
 import slick.basic.DatabaseConfig
 import slick.dbio.DBIO
 import slick.jdbc.JdbcProfile
@@ -10,13 +11,18 @@ import slick.jdbc.meta.MTable
 import scala.concurrent.Await
 import scala.concurrent.duration._
 import scala.concurrent.ExecutionContext.Implicits.global
+import scala.jdk.CollectionConverters._
 
 /**
  * Embedded Postgres loads up a file (if you want) at start up and automatically truncates tables in the public schema
  * after each test and finally deletes all tables before the suite is complete and tears down the database
  */
 trait EmbeddedPostgres extends BeforeAndAfterAll with BeforeAndAfterEach { self: Suite =>
-  private val testContainer = new FixedHostPortGenericContainer("postgres:12")
+//  private val testContainer = new FixedHostPortGenericContainer("postgres:12")
+  private val testContainer = new PostgreSQLContainer("postgres:17")
+    .withDatabaseName("postgres")
+    .withUsername("postgres")
+    .withPassword("postgres")
   val dbHoconpath        = "embedded-pg"
   val dbConfig           = DatabaseConfig.forConfig[JdbcProfile](dbHoconpath)
 
@@ -48,10 +54,12 @@ trait EmbeddedPostgres extends BeforeAndAfterAll with BeforeAndAfterEach { self:
   }
 
   override protected def beforeAll(): Unit = {
-    testContainer.withEnv("POSTGRES_USER", "postgres")
-    testContainer.withEnv("POSTGRES_PASSWORD", "postgres")
-    testContainer.withEnv("POSTGRES_DB", "postgres")
-    testContainer.withFixedExposedPort(5432, 5432)
+//    testContainer.withEnv("POSTGRES_USER", "postgres")
+//    testContainer.withEnv("POSTGRES_PASSWORD", "postgres")
+//    testContainer.withEnv("POSTGRES_DB", "postgres")
+    testContainer.setPortBindings(List("5432:5432").asJava)
+//    testContainer.setExposedPorts(5432)
+//    testContainer.withFixedExposedPort(5432, 5432)
     testContainer.start()
     executeSQL(removeAllTables)
     loadSqlFileFromResources(bootstrapSqlFile)
