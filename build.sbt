@@ -4,7 +4,7 @@ import sbtassembly.AssemblyPlugin.autoImport.assemblyMergeStrategy
 import com.typesafe.sbt.packager.docker._
 
 lazy val commonDeps = Seq(
-  logback, scalaTest, scalaCheck, pekkoHttpSprayJson, testContainers, testPgContainer, apacheCommonsIO, log4jToSlf4j, scalaLogging, amazonAwssdk, ioNetty)
+  logback, scalaTest, scalaCheck, pekkoHttpSprayJson, testPgContainer, apacheCommonsIO, log4jToSlf4j, scalaLogging, amazonAwssdk, ioNetty)
 lazy val sparkDeps =
   Seq(
     postgres,
