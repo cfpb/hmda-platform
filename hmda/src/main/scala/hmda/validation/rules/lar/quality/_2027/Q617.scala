@@ -25,8 +25,6 @@ object Q617 extends Q617 {
     val ratioToPrecision =
       calculatedRatio.setScale(precision, RoundingMode.HALF_UP).underlying()
 
-    val cltvFactor = BigDecimal(1.02).underlying()
-
-    ratioToPrecision is lessThanOrEqual(combinedLoanValueRatioStripped.multiply(cltvFactor))
+    ratioToPrecision is lessThanOrEqual(combinedLoanValueRatioStripped.add(BigDecimal(2).underlying()))
   }
 }
