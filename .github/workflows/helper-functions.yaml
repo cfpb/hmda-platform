@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
+      TESTCONTAINERS_RYUK_DISABLED: "true"
 
     steps:
       - name: Checkout
