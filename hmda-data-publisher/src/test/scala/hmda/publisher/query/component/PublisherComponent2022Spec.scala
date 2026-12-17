@@ -6,7 +6,7 @@ import org.apache.pekko.testkit.TestKit
 import hmda.publisher.query.lar._
 import hmda.publisher.query.panel.InstitutionEntity
 import hmda.query.ts.TransmittalSheetEntity
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import org.scalatest.concurrent.{PatienceConfiguration, ScalaFutures}
 import org.scalatest.time.{Millis, Minutes, Span}
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, FreeSpecLike, Matchers}
@@ -20,7 +20,7 @@ class PublisherComponent2022Spec
     with FreeSpecLike
     with Matchers
     with ScalaFutures
-    with EmbeddedPostgres
+    with PostgresSpec
     with BeforeAndAfterAll
     with BeforeAndAfterEach
     with PublisherComponent2022

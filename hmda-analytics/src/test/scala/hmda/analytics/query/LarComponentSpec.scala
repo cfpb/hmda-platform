@@ -1,10 +1,10 @@
 package hmda.analytics.query
 
 import hmda.model.filing.lar.LarGenerators._
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import org.scalatest.{AsyncWordSpec, BeforeAndAfter, MustMatchers}
 
-class LarComponentSpec extends AsyncWordSpec with LarComponent with EmbeddedPostgres with MustMatchers with BeforeAndAfter {
+class LarComponentSpec extends AsyncWordSpec with LarComponent with PostgresSpec with MustMatchers with BeforeAndAfter {
 
   "LarComponent" must {
     "be able to persist and delete a 2019 LAR" in {

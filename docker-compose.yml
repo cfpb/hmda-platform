@@ -31,31 +31,6 @@ services:
       - ./wait-for-it.sh:/usr/bin/wait-for-it.sh
       - kafka-data:/var/lib/kafka/data
 
-#  # ------------- Cassandra -------------
-#  cassandra:
-#    image: "cassandra:3.11.4"
-#    ports:
-#      - "9042:9042"
-#    logging:
-#      driver: none
-#    volumes:
-#      - /var/run/docker.sock:/var/run/docker.sock
-#      - db-data:/var/lib/cassandra/data
-#
-#  # ------------- Cassandra CQLSH -------------
-#  cassandra-cqlsh:
-#    image: "cassandra:3.11.4"
-#    depends_on:
-#      - cassandra
-#    entrypoint: /bin/bash
-#    command:
-#     - "cqlsh-docker-run.sh"
-#    logging:
-#      driver: none
-#    volumes:
-#      - ./cqlsh-docker-run.sh:/usr/bin/cqlsh-docker-run.sh
-#      - ./hmda-sql-doc/dev-cassandra.cql:/tmp/dev-cassandra.cql
-
   # ------------- HMDA Platform ---------
   hmda-platform:
     image: hmda/hmda-platform
@@ -66,20 +41,11 @@ services:
     depends_on:
       - kafka
       - pg
-#      - cassandra
-#      - cassandra-cqlsh
     command:
       - "wait-for-it.sh"
       - "--service kafka:9092"
-      - "--services cassandra:9042"
     environment:
       HMDA_RUNTIME_MODE: docker-compose
-      CASSANDRA_CLUSTER_HOSTS: cassandra
-      CASSANDRA_CLUSTER_DC: datacenter1
-      CASSANDRA_CLUSTER_PASSWORD: cassandra
-      CASSANDRA_CLUSTER_USERNAME: cassandra
-      CASSANDRA_JOURNAL_KEYSPACE: hmda2_journal
-      CASSANDRA_SNAPSHOT_KEYSPACE: hmda2_snapshot
       KAFKA_CLUSTER_HOSTS: kafka:9092
       KAFKA_INSTITUTIONS_TOPIC: institution
       KAFKA_SIGN_TOPIC: hmda-sign
@@ -102,20 +68,12 @@ services:
     image: hmda/institutions-api
     depends_on:
       - kafka
-#      - cassandra
       - pg
     command:
       - "wait-for-it.sh"
       - "--service pg:5432"
       - "--service kafka:9092"
-      - "--services cassandra:9042"
     environment:
-      CASSANDRA_CLUSTER_HOSTS: cassandra:9042
-      CASSANDRA_CLUSTER_PASSWORD:
-      CASSANDRA_CLUSTER_USERNAME:
-      CASSANDRA_JOURNAL_KEYSPACE: hmda2_journal
-      CASSANDRA_SNAPSHOT_KEYSPACE: hmda2_snapshot
-      CASSANDRA_CLUSTER_DC: 
       KAFKA_CLUSTER_HOSTS: kafka:9092
       KAFKA_INSTITUTIONS_TOPIC: institution
       KAFKA_INSTITUTIONS_GROUP: institutions-group
@@ -131,19 +89,12 @@ services:
     image: hmda/hmda-analytics
     depends_on:
       - kafka
-#      - cassandra
       - pg
     command:
       - "wait-for-it.sh"
       - "--service pg:5432"
       - "--service kafka:9092"
-      - "--services cassandra:9042"
     environment:
-      CASSANDRA_CLUSTER_HOSTS: cassandra:9042
-      CASSANDRA_CLUSTER_PASSWORD:
-      CASSANDRA_CLUSTER_USERNAME:
-      CASSANDRA_JOURNAL_KEYSPACE: hmda2_journal
-      CASSANDRA_SNAPSHOT_KEYSPACE: hmda2_snapshot
       KAFKA_CLUSTER_HOSTS: kafka:9092
       KAFKA_INSTITUTIONS_TOPIC: institution
       KAFKA_INSTITUTIONS_GROUP: institutions-group

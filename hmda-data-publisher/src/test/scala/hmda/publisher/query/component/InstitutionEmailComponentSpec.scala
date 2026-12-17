@@ -1,7 +1,7 @@
 package hmda.publisher.query.component
 
 import hmda.publisher.query.panel.InstitutionEmailEntity
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import org.scalatest.{ BeforeAndAfterAll, BeforeAndAfterEach, FreeSpec, Matchers }
 import org.scalatest.concurrent.{ PatienceConfiguration, ScalaFutures }
 import org.scalatest.time.{ Millis, Minutes, Span }
@@ -13,7 +13,7 @@ import scala.concurrent.ExecutionContext.Implicits._
 class InstitutionEmailComponentSpec
   extends FreeSpec
     with InstitutionEmailComponent
-    with EmbeddedPostgres
+    with PostgresSpec
     with ScalaFutures
     with Matchers
     with BeforeAndAfterAll

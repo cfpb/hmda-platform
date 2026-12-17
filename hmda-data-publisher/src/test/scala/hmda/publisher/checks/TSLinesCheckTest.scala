@@ -5,7 +5,7 @@ import org.apache.pekko.testkit.TestKit
 import hmda.publisher.query.component.{ PublisherComponent2018, TransmittalSheetTable, TsRepository }
 import hmda.publisher.query.lar.{ LarEntityImpl2018, LarPartFive2018, LarPartFour2018, LarPartOne2018, LarPartSix2018, LarPartThree2018, LarPartTwo2018 }
 import hmda.query.ts.TransmittalSheetEntity
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import org.scalatest.concurrent.{ PatienceConfiguration, ScalaFutures }
 import org.scalatest.time.{ Millis, Minutes, Span }
 import org.scalatest.{ BeforeAndAfterAll, BeforeAndAfterEach, FreeSpecLike, Matchers }
@@ -18,7 +18,7 @@ class TSLinesCheckTest
     with FreeSpecLike
     with Matchers
     with ScalaFutures
-    with EmbeddedPostgres
+    with PostgresSpec
     with BeforeAndAfterAll
     with BeforeAndAfterEach
     with PublisherComponent2018

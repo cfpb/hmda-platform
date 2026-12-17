@@ -1,7 +1,7 @@
 package hmda.reporting.repository
 
 import hmda.query.institution.InstitutionEntity
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.{ Matchers, WordSpec }
 
@@ -9,7 +9,7 @@ import scala.concurrent.Await
 import scala.concurrent.ExecutionContext.Implicits._
 import scala.concurrent.duration._
 
-class InstitutionComponentSpec extends WordSpec with EmbeddedPostgres with InstitutionComponent with ScalaFutures with Matchers {
+class InstitutionComponentSpec extends WordSpec with PostgresSpec with InstitutionComponent with ScalaFutures with Matchers {
   import dbConfig._
   import dbConfig.profile.api._
 
