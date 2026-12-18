@@ -3,11 +3,11 @@ package hmda.analytics.query
 import java.time.{ LocalDateTime, ZoneOffset }
 
 import hmda.model.filing.submission.SubmissionId
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import hmda.utils.YearUtils.Period
 import org.scalatest.{ AsyncWordSpec, MustMatchers }
 
-class SubmissionHistoryComponentSpec extends AsyncWordSpec with SubmissionHistoryComponent with EmbeddedPostgres with MustMatchers {
+class SubmissionHistoryComponentSpec extends AsyncWordSpec with SubmissionHistoryComponent with PostgresSpec with MustMatchers {
   "SubmissionHistoryRepository" must {
     "be able to persist data" in {
       val repo    = new SubmissionHistoryRepository(dbConfig, "submission_history") // as per hmda.sql

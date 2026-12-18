@@ -8,7 +8,7 @@ import hmda.model.institution.{ HmdaFiler, HmdaFilerResponse, MsaMd, MsaMdRespon
 import hmda.query.institution.InstitutionEntity
 import hmda.query.repository.ModifiedLarRepository
 import hmda.reporting.repository.InstitutionComponent
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.{ Matchers, WordSpec }
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
@@ -21,7 +21,7 @@ class ReportingHttpApiSpec
     with ScalatestRouteTest
     with ScalaCheckPropertyChecks
     with FailFastCirceSupport
-    with EmbeddedPostgres
+    with PostgresSpec
     with InstitutionComponent
     with Matchers
     with ScalaFutures {

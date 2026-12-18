@@ -3,7 +3,7 @@ package hmda.submissionerrors.repositories
 import org.apache.pekko.actor.ActorSystem
 import org.apache.pekko.testkit.TestKit
 import hmda.model.filing.submission.SubmissionId
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import hmda.utils.YearUtils.Period
 import monix.execution.Scheduler
 import org.scalatest.{ FlatSpecLike, Matchers }
@@ -12,7 +12,7 @@ class PostgresSubmissionErrorRepositorySpec
   extends TestKit(ActorSystem("submission-error-repo-spec"))
     with FlatSpecLike
     with Matchers
-    with EmbeddedPostgres {
+    with PostgresSpec {
   implicit val monixScheduler: Scheduler = Scheduler(system.dispatcher)
 
   override def bootstrapSqlFile: String = "bootstrap.sql"

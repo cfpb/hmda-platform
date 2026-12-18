@@ -1,34 +1,34 @@
 package hmda.persistence.submission
 
-import org.apache.pekko.actor
-import org.apache.pekko.actor.testkit.typed.scaladsl.TestProbe
-import org.apache.pekko.actor.typed.ActorRef
-import org.apache.pekko.actor.typed.scaladsl.adapter._
-import org.apache.pekko.cluster.sharding.typed.scaladsl.ClusterSharding
-import org.apache.pekko.cluster.typed.{Cluster, Join}
-import org.apache.pekko.stream.Materializer
-import org.apache.pekko.stream.scaladsl.StreamConverters
-import org.apache.pekko.util.Timeout
 import hmda.messages.submission.HmdaRawDataCommands.AddLines
 import hmda.messages.submission.HmdaRawDataReplies.LinesAdded
 import hmda.messages.submission.SubmissionProcessingCommands._
 import hmda.messages.submission.SubmissionProcessingEvents._
 import hmda.messages.submission.ValidationProgressTrackerCommands
 import hmda.messages.submission.ValidationProgressTrackerCommands.ValidationProgressTrackerCommand
-import hmda.model.filing.submission.{MacroErrors, SubmissionId, Verified}
-import hmda.model.processing.state.{EditSummary, HmdaValidationErrorState, ValidationProgress, ValidationProgressTrackerState}
+import hmda.model.filing.submission.{ MacroErrors, SubmissionId, Verified }
+import hmda.model.processing.state.{ EditSummary, HmdaValidationErrorState, ValidationProgress, ValidationProgressTrackerState }
 import hmda.model.validation._
-import hmda.persistence.PekkoCassandraPersistenceSpec
+import hmda.persistence.PekkoPersistenceSpec
 import hmda.persistence.institution.InstitutionPersistence
 import hmda.util.streams.FlowUtils.framing
 import hmda.utils.YearUtils.Period
 import hmda.validation.rules.lar.syntactical.S304
+import org.apache.pekko.actor
+import org.apache.pekko.actor.testkit.typed.scaladsl.TestProbe
+import org.apache.pekko.actor.typed.ActorRef
+import org.apache.pekko.actor.typed.scaladsl.adapter._
+import org.apache.pekko.cluster.sharding.typed.scaladsl.ClusterSharding
+import org.apache.pekko.cluster.typed.{ Cluster, Join }
+import org.apache.pekko.stream.Materializer
+import org.apache.pekko.stream.scaladsl.StreamConverters
+import org.apache.pekko.util.Timeout
 import org.scalatest.concurrent.ScalaFutures
 
 import java.time.Instant
 import scala.concurrent.duration._
 
-class HmdaValidationErrorSpec extends PekkoCassandraPersistenceSpec with ScalaFutures {
+class HmdaValidationErrorSpec extends PekkoPersistenceSpec with ScalaFutures {
   override implicit val system      = actor.ActorSystem()
   override implicit val typedSystem = system.toTyped
 
@@ -60,6 +60,7 @@ class HmdaValidationErrorSpec extends PekkoCassandraPersistenceSpec with ScalaFu
       val patience = 30.seconds
       implicit val timeout: Timeout = Timeout(patience)
       implicit val mat: Materializer = Materializer(system)
+      implicit val patienceConfig: PatienceConfig = PatienceConfig(timeout = patience, interval = 3.seconds)
 
       StreamConverters
         .fromInputStream(() => getClass.getResourceAsStream("/error_test_files/trigger_s304_s305.txt"))

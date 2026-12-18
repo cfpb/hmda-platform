@@ -9,7 +9,7 @@ import hmda.dataBrowser.models.HealthCheckStatus.{ Down, Up }
 import hmda.dataBrowser.models.{ AggregationResponse, HealthCheckResponse, Statistic }
 import hmda.dataBrowser.repositories._
 import hmda.dataBrowser.services.{ DataBrowserQueryService, HealthCheckService, S3FileService }
-import hmda.utils.EmbeddedPostgres
+import hmda.utils.PostgresSpec
 import monix.eval.Task
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.{ Matchers, WordSpec }
@@ -20,7 +20,7 @@ import slick.jdbc.JdbcProfile
 class DataBrowserIntegrationSpec
   extends WordSpec
     with ScalatestRouteTest
-    with EmbeddedPostgres
+    with PostgresSpec
     with MockFactory
     with Matchers
     with FailFastCirceSupport

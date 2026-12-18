@@ -9,12 +9,21 @@ jobs:
   test-service:
     runs-on: ubuntu-latest
     services:
-      cassandra:
-        image: "cassandra:3.11.4"
+      postgres:
+        image: postgres
         ports:
-          - "9042:9042"
+          - "5432:5432"
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
     env:
       HMDA_RUNTIME_MODE: "docker-compose"
+      ACTOR_PERSISTENCE_PG_DB: "postgres"
+      ACTOR_PERSISTENCE_PG_HOST: "localhost"
+      ACTOR_PERSISTENCE_PG_SCHEMA: "actor_persistence_test"
+      ACTOR_PERSISTENCE_PG_PASSWORD: "postgres"
+      ACTOR_PERSISTENCE_PG_SSL_ENABLED: off
 
     steps:
       - name: Checkout
@@ -38,8 +47,6 @@ jobs:
             fi
           done
         continue-on-error: true
-        env:
-          PEKKO_RESOLVER: ${{ secrets.PEKKO_RESOLVER }}
 
       - name: Check Test Results
         run: |
