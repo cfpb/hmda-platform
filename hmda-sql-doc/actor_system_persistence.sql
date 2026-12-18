@@ -1,3 +1,7 @@
+CREATE SCHEMA IF NOT EXISTS actor_persistence;
+
+SET search_path TO actor_persistence;
+
 CREATE TABLE IF NOT EXISTS event_journal(
   slice INT NOT NULL,
   entity_type VARCHAR(255) NOT NULL,
