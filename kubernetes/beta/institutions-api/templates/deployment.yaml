@@ -19,6 +19,7 @@ spec:
         app: {{ template "institutions-api.name" . }}
         release: {{ .Release.Name }}
     spec:
+      serviceAccountName: {{ .Values.service.account.name }}
       volumes:
         - name: secret-provider-vol
           csi:
@@ -29,7 +30,7 @@ spec:
         - name: tz-config
           hostPath:
             path: /usr/share/zoneinfo/America/New_York
-      serviceAccountName: {{ .Values.service.account.name }}
+
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -46,9 +47,11 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
-                - ALL        
+                - ALL
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
+            - name: HMDA_RUNTIME_MODE
+              value: {{ .Values.hmda.runtimeMode }}
             - name: KAFKA_INSTITUTIONS_TOPIC
               value: {{.Values.kafka.institutionsTopic}}
             - name: KAFKA_INSTITUTIONS_GROUP
@@ -106,21 +109,21 @@ spec:
                 configMapKeyRef:
                   name: kafka-configmap
                   key: kafka.hosts
-#            - name: AWS_ACCESS_KEY_ID
-#              valueFrom:
-#                secretKeyRef:
-#                  name: aws-credentials
-#                  key: aws-access-key-id
-#            - name: AWS_SECRET_ACCESS_KEY
-#              valueFrom:
-#                secretKeyRef:
-#                  name: aws-credentials
-#                  key: aws-secret-access-key
-#            - name: JDBC_URL
-#              valueFrom:
-#                secretKeyRef:
-#                  name: inst-postgres-credentials
-#                  key: url
+            - name: KEYCLOAK_REALM_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: http-configmap
+                  key: auth.realmUrl
+            - name: KEYCLOAK_PUBLIC_MODULUS
+              valueFrom:
+                configMapKeyRef:
+                  name: keycloak-public-key-configmap
+                  key: keycloak.publicKey.modulus
+            - name: KEYCLOAK_PUBLIC_EXPONENT
+              valueFrom:
+                configMapKeyRef:
+                  name: keycloak-public-key-configmap
+                  key: keycloak.publicKey.exponent
           ports:
             - name: {{ .Values.service.name }}
               containerPort: 9092
