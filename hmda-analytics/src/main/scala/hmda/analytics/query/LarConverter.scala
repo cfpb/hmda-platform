@@ -14,32 +14,18 @@ object LarConverter {
 
   val config = ConfigFactory.load()
 
-  val censusFileName2019 =
-    config.getString("hmda.census.fields.2019.filename")
-
-  val censusFileName2020 =
-    config.getString("hmda.census.fields.2020.filename")
-
-  val censusFileName2021 =
-    config.getString("hmda.census.fields.2021.filename")
-
-  val censusFileName2022 =
-    config.getString("hmda.census.fields.2022.filename")
-
-  val censusFileName2023 =
-    config.getString("hmda.census.fields.2023.filename")
-
-  val censusFileName2024 =
-    config.getString("hmda.census.fields.2024.filename")
-
   val countyLoanLimitFileName2018 =
       config.getString("hmda.countyLoanLimit.2018.fields.filename")
+
   val countyLoanLimitFileName2019 =
       config.getString("hmda.countyLoanLimit.2019.fields.filename")
+
   val countyLoanLimitFileName2020 =
       config.getString("hmda.countyLoanLimit.2020.fields.filename")
+
   val countyLoanLimitFileName2021 =
     config.getString("hmda.countyLoanLimit.2021.fields.filename")
+    
   val countyLoanLimitFileName2022 =
     config.getString("hmda.countyLoanLimit.2022.fields.filename")
 
