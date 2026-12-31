@@ -5,8 +5,8 @@ metadata:
   annotations:
     reloader.stakater.com/match: "true"
 data:
-  yearsAllowed: "2023,2024,2025"
-  currentYear: "2025"
+  yearsAllowed: "2024,2025,2026"
+  currentYear: "2026"
   quarterlyYearsAllowed: "2026"
   q1Start: "April 01"
   q1End: "June 30"
